@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>PR Command Center · User Guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230073ea%27/%3E%3Cpath d=%27M16 6l8 10-8 10-8-10z%27 fill=%27white%27/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-bar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div>
+          <p class="brand-name">PR Command Center</p>
+          <p class="brand-tag">What needs done today</p>
+        </div>
+      </div>
+      <p class="wiki-label">User Guide</p>
+    </div>
+  </header>
+
+  <div class="wiki">
+    <nav aria-label="Guide contents">
+      <details open>
+        <summary><h4>Getting Started</h4></summary>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#opening-the-app">Opening the App</a></li>
+          <li><a href="#dashboard-layout">Dashboard Layout</a></li>
+          <li><a href="#top-bar">Top Bar</a></li>
+          <li><a href="#owner-filter">Owner Filter</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary><h4>Data &amp; Syncing</h4></summary>
+        <ul>
+          <li><a href="#how-data-is-pulled">How Data Is Pulled In</a></li>
+          <li><a href="#where-tasks-appear">Where Tasks Appear</a></li>
+          <li><a href="#refresh-button">Refresh Button</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary><h4>Working with Tasks</h4></summary>
+        <ul>
+          <li><a href="#selecting-tasks">Selecting Tasks</a></li>
+          <li><a href="#creating-tasks">Creating Tasks</a></li>
+          <li><a href="#editing-tasks">Editing Tasks</a></li>
+          <li><a href="#completing-tasks">Completing Tasks</a></li>
+          <li><a href="#deleting-tasks">Deleting Tasks</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary><h4>Dashboard Portlets</h4></summary>
+        <ul>
+          <li><a href="#today-portlet">Today</a></li>
+          <li><a href="#deliverables">Deliverables</a></li>
+          <li><a href="#calendar-view">Calendar View</a></li>
+          <li><a href="#this-week">This Week</a></li>
+          <li><a href="#client-contact-lookup">Client / Contact Lookup</a></li>
+          <li><a href="#what-lookup-displays">What Lookup Displays</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary><h4>Help</h4></summary>
+        <ul>
+          <li><a href="#common-issues">Common Issues</a></li>
+          <li><a href="#glossary">Glossary</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <main>
+      <h1>Getting Started</h1>
+      <p class="page-subtitle">PR Command Center User Guide</p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>PR Command Center is a dashboard that shows your PR team what needs to get done, pulled straight from HubSpot.
+          It puts your tasks and deliverables into four panels so you can see what is overdue, what is due today,
+          what is coming up this week, and find client and contact details, all on one screen.</p>
+        <ul>
+          <li><strong>HubSpot stays the source of truth.</strong> The app reads tasks, deliverables, clients, contacts and owners from HubSpot, and every change you make in the app is saved back to HubSpot.</li>
+          <li><strong>Nothing is stored in the app.</strong> The app keeps a short-lived copy in memory only so the dashboard loads quickly. Close it and nothing is left behind.</li>
+          <li><strong>Runs locally.</strong> The app runs on your own computer and is only reachable from that computer.</li>
+          <li><strong>Eastern time.</strong> Every date, due date and the “Last synced” time use Eastern time (EST/EDT).</li>
+        </ul>
+      </section>
+
+      <section id="opening-the-app">
+        <h2>Opening the App</h2>
+        <ol>
+          <li>Start the app from its folder with <code>npm run dev</code>.</li>
+          <li>Open a web browser and go to <code>http://localhost:5173</code>.</li>
+        </ol>
+        <p><strong>Note:</strong> If HubSpot has not been connected yet, the dashboard shows a
+          <a href="#common-issues">setup banner</a> with the steps to connect it.</p>
+      </section>
+
+      <section id="dashboard-layout">
+        <h2>Dashboard Layout</h2>
+        <p>On a wide screen the dashboard is a 2×2 grid. On a narrow screen the panels stack in one column.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Position</th><th>Panel</th><th>What it shows</th></tr></thead>
+            <tbody>
+              <tr><td>Top left</td><td><a href="#today-portlet">Today</a></td><td>Overdue tasks, tasks due today, deliverables due soon, and deliverables waiting on approval.</td></tr>
+              <tr><td>Top right</td><td><a href="#calendar-view">Calendar View</a></td><td>A monthly calendar with the number of open tasks on each day.</td></tr>
+              <tr><td>Bottom left</td><td><a href="#this-week">This Week</a></td><td>Open tasks and deliverables due on the remaining days of the work week, grouped by day.</td></tr>
+              <tr><td>Bottom right</td><td><a href="#client-contact-lookup">Client / Contact Lookup</a></td><td>A quick search of your HubSpot clients and contacts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Panel size and scrolling</h3>
+        <ul>
+          <li>On a wide screen (1024 px and wider) all four panels have the same fixed height, sized so the whole 2×2 grid fits on a 1080p screen without the page scrolling. The panels are never shorter than 420 px or taller than 560 px.</li>
+          <li>When a panel has more content than fits, the content <strong>scrolls inside that panel</strong> with a thin scrollbar. The page itself stays still. A soft fade at the bottom edge of a panel shows that there is more below.</li>
+          <li>Each panel’s header stays at the top of the panel while its content scrolls.</li>
+          <li>In <strong>Today</strong>, the section heading you are reading (for example, <strong>Overdue Tasks</strong>) stays visible just under the panel header until the next section reaches it.</li>
+          <li>The Calendar View stretches its weeks to fill the panel, so there is no empty space under the calendar.</li>
+          <li>On a narrow screen the panels stack in one column and use their natural height, up to 70% of the screen height. Longer panels scroll inside themselves, and the page scrolls as usual.</li>
+        </ul>
+        <h3>Pop-out (expanded view)</h3>
+        <ul>
+          <li>Each panel header has an <strong>expand</strong> icon (↗) at its right end. Click it to open that panel in a large window, about 90% of the screen, over a dimmed background.</li>
+          <li>Close the pop-out with the <strong>×</strong> button, the <strong>Escape</strong> key, or by clicking the dimmed area outside it. Focus returns to the expand icon you used.</li>
+          <li>The pop-out shows the same panel with the current <strong>Owner</strong> filter applied, and you can do everything you can do on the dashboard: select, complete, edit and delete tasks, change deliverable stages and approvals, collapse days, and search the lookup.</li>
+          <li>Changes made in the pop-out appear on the dashboard right away, because both show the same data. No extra data is loaded when a pop-out opens.</li>
+          <li>The selection bar (Mark Complete, Edit, Delete) appears above the pop-out. If you open Edit Task, Quick Add Task or a calendar day panel from the pop-out, it opens on top, and Escape closes that window first, then the pop-out.</li>
+        </ul>
+      </section>
+
+      <section id="top-bar">
+        <h2>Top Bar</h2>
+        <ul>
+          <li><strong>Owner</strong> dropdown: narrows the dashboard to one owner. See <a href="#owner-filter">Owner Filter</a>.</li>
+          <li><strong>Refresh:</strong> pulls the latest data from HubSpot right away. See <a href="#refresh-button">Refresh Button</a>.</li>
+          <li><strong>+ Quick Add Task:</strong> opens the form for creating a task. See <a href="#creating-tasks">Creating Tasks</a>.</li>
+          <li><strong>Last synced:</strong> the date and time the app last read data from HubSpot, in Eastern time.</li>
+          <li><strong>Guide:</strong> opens this guide in a new tab.</li>
+        </ul>
+      </section>
+
+      <section id="owner-filter">
+        <h2>Owner Filter</h2>
+        <p>The <strong>Owner</strong> dropdown at the top of the dashboard defaults to <strong>All Owners</strong>.
+          Choose an owner to narrow the dashboard to work assigned to that owner.
+          The list is <strong>All Owners</strong>, then <strong>Unassigned</strong>, then the owners from HubSpot.</p>
+        <p>The list comes from the owners in HubSpot. Each owner is shown by first and last name, or by email
+          if the owner has no name in HubSpot. The list is read-only: owners are added and changed in HubSpot, not here.</p>
+        <ul>
+          <li>It applies to all four panels: Today (Overdue Tasks, Due Today, Deliverables Due Soon and Waiting on Approval),
+            Calendar View (task counts and deliverable dots), the Calendar day panel, and This Week.</li>
+          <li>A task or deliverable is shown for an owner when that owner is its HubSpot owner (the “Assigned” name on the card).
+            Tasks and deliverables with no owner appear under <strong>All Owners</strong> and under <strong>Unassigned</strong>.</li>
+          <li><strong>Unassigned</strong> shows only tasks and deliverables that have no owner in HubSpot, in every panel listed above.</li>
+          <li>In <a href="#client-contact-lookup">Client / Contact Lookup</a>, it applies only while the search box is empty: the lookup then lists the
+            clients or contacts whose HubSpot owner is the selected owner, or, with <strong>Unassigned</strong>, the clients or contacts
+            that have no owner. As soon as you type, the lookup searches everything.</li>
+          <li>In <strong>+ Quick Add Task</strong>, the selected owner becomes the default <strong>Assigned To</strong>. With <strong>Unassigned</strong> selected, Assigned To defaults to <strong>Unassigned</strong>.</li>
+          <li>Choose <strong>All Owners</strong> again to see everyone’s work.</li>
+        </ul>
+      </section>
+
+      <h1 class="group-title">Data &amp; Syncing</h1>
+
+      <section id="how-data-is-pulled">
+        <h2>How Data Is Pulled In</h2>
+        <p>The app reads these records from HubSpot:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>In HubSpot</th><th>In the app</th><th>Details used</th></tr></thead>
+            <tbody>
+              <tr><td>Tasks</td><td>Task cards</td><td>Title, due date, status, priority, type (To-do, Call, Email), assigned owner.</td></tr>
+              <tr><td>Tickets in the “Client deliverables” pipeline</td><td>Deliverable cards</td><td>Name, stage, approval status, due date, deliverable type, media outlet, draft link, assigned owner.</td></tr>
+              <tr><td>Companies</td><td>Clients</td><td>Name, domain/website, industry, city.</td></tr>
+              <tr><td>Contacts</td><td>Contacts and spokespeople</td><td>Name, email, phone, job title, associated client.</td></tr>
+              <tr><td>Owners (HubSpot owners)</td><td>Owner dropdown, “Assigned” labels and the Assigned To dropdown</td><td>Name and email.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>How items are linked</h3>
+        <ul>
+          <li>A task shows its client when it is associated with a company in HubSpot.</li>
+          <li>A task linked to a deliverable shows that deliverable (↳ name). If the task is not linked to a company directly, it borrows the client from the linked deliverable.</li>
+          <li>Deliverables show their client and spokesperson from their associations in HubSpot.</li>
+        </ul>
+        <h3>When data is pulled</h3>
+        <ul>
+          <li>When the app starts, and then automatically about every 60 seconds.</li>
+          <li>Right after any change you make in the app (create, edit, complete, delete, or a deliverable update).</li>
+          <li>When you click <strong>Refresh</strong>.</li>
+          <li>The browser re-reads the app’s latest copy about every 60 seconds too, so changes made directly in HubSpot appear within about a minute.</li>
+        </ul>
+        <p><strong>Note:</strong> Only open tasks are shown. Completed tasks disappear from the dashboard.
+          Only deliverables in the “Client deliverables” pipeline are shown, and deliverables in the Published stage are treated as closed.</p>
+      </section>
+
+      <section id="where-tasks-appear">
+        <h2>Where Tasks Appear</h2>
+        <p>Every task needs a due date, because HubSpot requires one. Each open task appears in exactly one place, based on its due date in Eastern time:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Due date</th><th>Where it appears</th></tr></thead>
+            <tbody>
+              <tr><td>Before today</td><td><strong>Today</strong> → Overdue Tasks</td></tr>
+              <tr><td>Today</td><td><strong>Today</strong> → Due Today</td></tr>
+              <tr><td>Tomorrow through Friday of this work week</td><td><strong>This Week</strong>, under that day</td></tr>
+              <tr><td>After this work week’s Friday</td><td>The <strong>Calendar View</strong> (click the day to see it)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Weekends and Fridays</h3>
+        <ul>
+          <li><strong>Monday to Thursday:</strong> This Week shows tomorrow through Friday.</li>
+          <li><strong>Friday:</strong> This Week is empty, because anything due today is in Today. Weekend and later tasks can be seen in the Calendar View.</li>
+          <li><strong>Saturday and Sunday:</strong> This Week rolls forward to the coming Monday–Friday (Saturday also includes Sunday if anything is due that day).</li>
+        </ul>
+      </section>
+
+      <section id="refresh-button">
+        <h2>Refresh Button</h2>
+        <p>The <strong>⟳ Refresh</strong> button forces a fresh pull from HubSpot right away, skipping the app’s short-lived copy.
+          When it finishes, a message says “Pulled the latest from HubSpot.” and the <strong>Last synced</strong> time updates.</p>
+        <p class="callout"><strong>Demo only:</strong> The Refresh button is a convenience for demos, so you can show a change made in HubSpot
+          without waiting. In normal use you do not need it: the app re-syncs automatically about every 60 seconds and after every change made in the app.</p>
+      </section>
+
+      <h1 class="group-title">Working with Tasks</h1>
+
+      <section id="selecting-tasks">
+        <h2>Selecting Tasks</h2>
+        <p>The checkbox on a task card <strong>selects</strong> the task. It does not complete it.
+          Selected cards are highlighted in blue, and an action bar appears at the bottom of the screen.</p>
+        <ul>
+          <li>The action bar shows how many tasks are selected, with <strong>Mark Complete</strong>, <strong>Edit</strong>, <strong>Delete</strong> and <strong>Clear</strong>.</li>
+          <li><strong>Edit</strong> is only available when exactly one task is selected.</li>
+          <li><strong>Clear</strong> deselects everything.</li>
+          <li>A task is deselected automatically if it disappears (for example, completed in HubSpot) or is hidden, such as when its day in This Week is collapsed.</li>
+        </ul>
+      </section>
+
+      <section id="creating-tasks">
+        <h2>Creating Tasks</h2>
+        <ol>
+          <li>Click <strong>+ Quick Add Task</strong> in the top bar.</li>
+          <li>Fill in the form:
+            <ul>
+              <li><strong>Title:</strong> required, up to 250 characters.</li>
+              <li><strong>Client company:</strong> required. Choose the client the task belongs to.</li>
+              <li><strong>Linked deliverable</strong> <i>(optional)</i>: link the task to one of that client’s open deliverables.</li>
+              <li><strong>Assigned To:</strong> the HubSpot owner responsible. If an owner is selected in the <a href="#owner-filter">Owner</a> dropdown, that owner is the default; otherwise it defaults to the first owner in the list. Choose <strong>Unassigned</strong> to leave it unassigned.</li>
+              <li><strong>Due date</strong>: required. It defaults to today. A due date is saved as 9:00 AM Eastern on that day.</li>
+              <li><strong>Type:</strong> To-do (default), Call, or Email.</li>
+              <li><strong>Priority:</strong> Medium by default; None, Low, Medium or High.</li>
+            </ul>
+          </li>
+          <li>Click <strong>Add task</strong>. The task is created in HubSpot, linked to the client (and deliverable, if chosen), and appears on the dashboard.</li>
+        </ol>
+      </section>
+
+      <section id="editing-tasks">
+        <h2>Editing Tasks</h2>
+        <ol>
+          <li>Tick the checkbox on the task.</li>
+          <li>Click <strong>Edit</strong> in the action bar. The Edit Task window opens with the task’s current details.</li>
+          <li>Change any of: <strong>Title</strong>, <strong>Assigned To</strong>, <strong>Due date</strong>, <strong>Type</strong>, <strong>Priority</strong>.
+            The due date can be changed to another date but not removed, because HubSpot requires every task to have one.</li>
+          <li>Click <strong>Save changes</strong>.</li>
+        </ol>
+        <p><strong>Note:</strong> Only the fields you changed are sent to HubSpot, so other details are never overwritten.
+          If nothing changed, the window simply closes.</p>
+      </section>
+
+      <section id="completing-tasks">
+        <h2>Completing Tasks</h2>
+        <ol>
+          <li>Tick the checkbox on one or more tasks.</li>
+          <li>Click <strong>✓ Mark Complete</strong> in the action bar.</li>
+        </ol>
+        <p>The tasks are marked completed in HubSpot and removed from the dashboard. A message confirms how many were completed.</p>
+      </section>
+
+      <section id="deleting-tasks">
+        <h2>Deleting Tasks</h2>
+        <ol>
+          <li>Tick the checkbox on one or more tasks.</li>
+          <li>Click <strong>Delete</strong> in the action bar.</li>
+          <li>Check the confirmation, for example “Delete 1 task? Moves to HubSpot Recycle Bin.”, then click <strong>Confirm delete</strong>, or <strong>Cancel</strong> to keep the task.</li>
+        </ol>
+        <p><strong>Note:</strong> Deleted tasks are moved to HubSpot’s Recycle Bin, where they can be restored from HubSpot if needed.
+          If some tasks fail, they stay selected so you can try again.</p>
+      </section>
+
+      <h1 class="group-title">Dashboard Portlets</h1>
+
+      <section id="today-portlet">
+        <h2>Today</h2>
+        <p>The Today panel shows today’s date and four sections, each with a count:</p>
+        <ol>
+          <li><strong>Overdue Tasks:</strong> open tasks due before today. These are highlighted in red. In the rare case that an older task arrives from HubSpot without a due date, it is also listed here so it is not missed.</li>
+          <li><strong>Due Today:</strong> open tasks due today.</li>
+          <li><strong>Deliverables Due Soon:</strong> open deliverables whose due date is overdue, today, or within the next 2 days.</li>
+          <li><strong>Waiting on Approval:</strong> open deliverables in the Spokesperson Approval or Client Approval stage whose approval status is Waiting or Changes Requested.</li>
+        </ol>
+        <h3>Scrolling and pop-out</h3>
+        <p>When the list is long, it scrolls inside the Today panel while the Today header stays at the top. The current section heading stays visible just under the header as you scroll. The expand icon next to the date opens Today in the pop-out, where the same sticky header and section headings apply.</p>
+        <h3>Task cards</h3>
+        <p>Each task card shows the title, client, linked deliverable, assigned owner, a due-date badge, priority and type badges, and an <strong>Open in HubSpot ↗</strong> link that opens the task in HubSpot.</p>
+      </section>
+
+      <section id="deliverables">
+        <h2>Deliverables</h2>
+        <p>Deliverables are HubSpot tickets in the “Client deliverables” pipeline. A deliverable card shows its name, due-date badge,
+          client, spokesperson, deliverable type, media outlet, assigned owner, approval badge, an <strong>Open draft ↗</strong> link when a draft link is saved, and <strong>Open in HubSpot ↗</strong>.</p>
+        <ul>
+          <li><strong>Stage</strong> dropdown: Assigned, In Progress, Internal Review, Spokesperson Approval, Client Approval, Scheduled, Published. Changing it saves to HubSpot right away. Moving a deliverable to Published removes it from the dashboard.</li>
+          <li><strong>Approval</strong> dropdown: Not Sent, Waiting, Approved, Changes Requested. Changing it saves to HubSpot right away.</li>
+          <li>Each change sends only the field you changed.</li>
+        </ul>
+      </section>
+
+      <section id="calendar-view">
+        <h2>Calendar View</h2>
+        <p>The Calendar View shows one month at a time, Sunday to Saturday.</p>
+        <ul>
+          <li><strong>‹</strong> and <strong>›</strong> move to the previous or next month. <strong>Today</strong> jumps back to the current month (it is greyed out while you are already there).</li>
+          <li>The <strong>count badge</strong> on a day is the number of <strong>open tasks</strong> due that day. Completed tasks are not counted.</li>
+          <li><strong>Today’s</strong> cell has a blue outline.</li>
+          <li>Past days that still have open tasks are tinted red with a red badge, so overdue work stands out.</li>
+          <li>A small <strong>purple dot</strong> marks days with an open deliverable due.</li>
+          <li>Days from the previous or next month at the edges of the grid are dimmed but can still be clicked.</li>
+        </ul>
+        <h3>Scrolling and pop-out</h3>
+        <ul>
+          <li>On the dashboard the calendar grid fills the panel, so the weeks share the panel’s height evenly.</li>
+          <li>The expand icon next to the month arrows opens the Calendar View in the pop-out.</li>
+        </ul>
+        <h3>Task titles in the pop-out</h3>
+        <ul>
+          <li>In the pop-out, each day shows the <strong>titles of its open tasks</strong> instead of the count badge, highest priority first. Titles on past days are shown in red.</li>
+          <li>A tall screen shows up to 4 titles per day; a shorter screen shows up to 3. When a day has more tasks than that, the last line reads <strong>+N more</strong> (for example, “+4 more”).</li>
+          <li>The titles follow the Owner filter, just like the count badges.</li>
+          <li>Clicking a day still opens the day panel, which slides in on top of the pop-out. Closing the day panel returns you to the pop-out calendar, with focus on the day you clicked.</li>
+        </ul>
+        <h3>Day panel</h3>
+        <ol>
+          <li>Click any day to open a panel on the right with that day’s open tasks. Each task card works like the others, including the selection checkbox.</li>
+          <li>If any open deliverables are due that day, a <strong>Deliverables due</strong> section lists them with their stage, client, assigned owner and HubSpot link.</li>
+          <li>Close the panel with <strong>×</strong>, the Escape key, or by clicking outside it.</li>
+        </ol>
+        <p>The Calendar View is also where you can see tasks due after This Week.</p>
+      </section>
+
+      <section id="this-week">
+        <h2>This Week</h2>
+        <p>This Week lists the remaining days of the work week (see <a href="#where-tasks-appear">Where Tasks Appear</a>), one collapsible section per day.</p>
+        <ul>
+          <li>Each day header shows the day (for example, “Mon, Dec 14”) and a count such as “3 tasks”, “1 deliverable” or “10 tasks · 1 deliverable”. Days with nothing due show “No items”.</li>
+          <li>Days start <strong>collapsed</strong>, so a busy week stays compact. Click a day header to expand or collapse it.</li>
+          <li><strong>Expand all</strong> / <strong>Collapse all</strong> in the panel header opens or closes every day that has items.</li>
+          <li>An expanded day shows its task cards, then a <strong>Deliverables due</strong> list with full deliverable cards, including the Stage and Approval dropdowns.</li>
+        </ul>
+        <p>If the week is taller than the panel, it scrolls inside the panel while the This Week header stays at the top. The expand icon in the header opens This Week in the pop-out, with the same collapsed or expanded days.</p>
+      </section>
+
+      <section id="client-contact-lookup">
+        <h2>Client / Contact Lookup</h2>
+        <p>The lookup is a read-only search of the clients (HubSpot companies) and contacts already loaded from HubSpot. Searching does not change anything in HubSpot.</p>
+        <ol>
+          <li>Choose <strong>Client</strong> or <strong>Contact</strong> with the radio buttons. <strong>Client</strong> is selected by default, and only that type is listed.</li>
+          <li>Type in the search box. Results update as you type. Click <strong>×</strong> in the box to clear it.</li>
+          <li>Use <strong>‹ Prev</strong> and <strong>Next ›</strong> to move through results 5 at a time. The footer shows “Showing X–Y of Z” and “Page N of M”.</li>
+        </ol>
+        <h3>What is searched</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Fields searched</th></tr></thead>
+            <tbody>
+              <tr><td>Client</td><td>Client name, domain/website, industry, city.</td></tr>
+              <tr><td>Contact</td><td>Name (first and last), email, phone, job title/role, and the associated client’s name.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Matching ignores capitalization. If you type several words, every word must match somewhere.</li>
+          <li>Phone numbers match regardless of formatting, as long as you type at least 3 digits (for example, “555-0142”).</li>
+        </ul>
+        <h3>Result order</h3>
+        <p>When you type, results are ranked by relevance: exact name matches first, then names that start with your search, then names where a word starts with it,
+          then names that contain it elsewhere, then matches on other fields. Ties are alphabetical. With an empty search box, results are listed A–Z.</p>
+        <h3>What each result shows</h3>
+        <ul>
+          <li><strong>Client:</strong> name, domain/website (opens the site), industry, city, number of contacts, and <strong>Open in HubSpot ↗</strong>.</li>
+          <li><strong>Contact:</strong> name, role, client badge, email (click to email), phone (click to call), and <strong>Open in HubSpot ↗</strong>.</li>
+        </ul>
+        <p>A long result list scrolls inside the lookup panel while its header stays at the top. The expand icon in the header opens the lookup in the pop-out. The pop-out lookup starts fresh on <strong>Client</strong> with an empty search; the Owner filter still applies.</p>
+      </section>
+
+
+      <section id="what-lookup-displays">
+        <h2>What Lookup Displays</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Search box</th><th>Owner dropdown</th><th>What the lookup lists</th></tr></thead>
+            <tbody>
+              <tr><td>Empty</td><td>All Owners</td><td>All clients (Client mode) or all contacts (Contact mode), A–Z.</td></tr>
+              <tr><td>Empty</td><td>One owner selected</td><td>Only the clients (Client mode) or contacts (Contact mode) whose HubSpot owner is that owner, A–Z. Clients or contacts with no owner are not listed.</td></tr>
+              <tr><td>Empty</td><td>Unassigned</td><td>Only the clients (Client mode) or contacts (Contact mode) that have no HubSpot owner, A–Z.</td></tr>
+              <tr><td>Typing</td><td>All Owners</td><td>All matching clients or contacts, ranked by relevance.</td></tr>
+              <tr><td>Typing</td><td>One owner selected or Unassigned</td><td>All matching clients or contacts across everyone. The owner filter is ignored while you type, and a hint says so, so a search never misses someone because of the filter.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Clearing the search box returns the list to the Owner filter. The page returns to page 1 whenever you switch Client/Contact, change the search, or change the Owner dropdown.</p>
+      </section>
+
+      <h1 class="group-title">Help</h1>
+
+      <section id="common-issues">
+        <h2>Common Issues</h2>
+
+        <div class="issue">
+          <h3>“Connect HubSpot to get started” banner</h3>
+          <p>The app has no HubSpot access token, or the token is still the placeholder value.</p>
+          <p><strong>Solution:</strong> Follow the steps in the banner: copy <code>.env.example</code> to <code>.env</code>, paste the HubSpot token as <code>HUBSPOT_ACCESS_TOKEN</code>, and restart with <code>npm run dev</code>.</p>
+        </div>
+
+        <div class="issue">
+          <h3>Note about <code>crm.objects.owners.read</code></h3>
+          <p>The HubSpot key does not have permission to read owners. The rest of the dashboard still works, but the Owner dropdown lists only <strong>All Owners</strong> and <strong>Unassigned</strong>, and “Assigned” names and the Assigned To dropdown are unavailable.</p>
+          <p><strong>Solution:</strong> Add the <code>crm.objects.owners.read</code> scope to the HubSpot key, then restart the app. The note can be dismissed with ×.</p>
+        </div>
+
+        <div class="issue">
+          <h3>“Choose a due date” or “A due date is required” message</h3>
+          <p>Every task needs a due date, because HubSpot requires one. The app shows this message if the due date is missing when you create or edit a task.</p>
+          <p><strong>Solution:</strong> Pick a due date and save again.</p>
+        </div>
+
+        <div class="issue">
+          <h3>“Showing last synced data” message</h3>
+          <p>A refresh from HubSpot failed, for example because of a connection problem or HubSpot rate limits. The dashboard keeps showing the last successful sync.</p>
+          <p><strong>Solution:</strong> Wait a moment and click Refresh. If the message mentions the access token or a missing permission, check the HubSpot key.</p>
+        </div>
+
+        <div class="issue">
+          <h3>A change made in HubSpot is not showing yet</h3>
+          <p>The app re-syncs about every 60 seconds.</p>
+          <p><strong>Solution:</strong> Wait up to a minute, or click Refresh to pull immediately.</p>
+        </div>
+
+        <div class="issue">
+          <h3>“Could not reach the local server”</h3>
+          <p>The app’s local server is not running.</p>
+          <p><strong>Solution:</strong> Start it again with <code>npm run dev</code> and reload the page.</p>
+        </div>
+      </section>
+
+      <section id="glossary">
+        <h2>Glossary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>Task</td><td>A HubSpot task: a to-do, call or email to complete.</td></tr>
+              <tr><td>Deliverable</td><td>A HubSpot ticket in the “Client deliverables” pipeline, such as a press release, pitch, byline or media kit.</td></tr>
+              <tr><td>Client</td><td>A HubSpot company.</td></tr>
+              <tr><td>Contact / Spokesperson</td><td>A HubSpot contact, such as a client’s spokesperson.</td></tr>
+              <tr><td>Owner</td><td>A HubSpot owner who can be assigned tasks and deliverables.</td></tr>
+              <tr><td>Stage</td><td>Where a deliverable is in the workflow, from Assigned to Published.</td></tr>
+              <tr><td>Approval status</td><td>Not Sent, Waiting, Approved, or Changes Requested.</td></tr>
+              <tr><td>Portlet / Panel</td><td>One of the four dashboard areas: Today, Calendar View, This Week, Client / Contact Lookup.</td></tr>
+              <tr><td>Last synced</td><td>When the app last read data from HubSpot.</td></tr>
+              <tr><td>Recycle Bin</td><td>Where HubSpot keeps deleted records so they can be restored.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* PR Command Center User Guide - uses the app's design tokens from src/styles.css */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --border: #e3e6ef;
+  --text: #1f2430;
+  --muted: #6b7385;
+  --primary: #0073ea;
+  --primary-dark: #0060c2;
+  --red: #e2445c; --red-bg: #fdecef;
+  --amber: #d68a00; --amber-bg: #fff4dc;
+  --blue: #0073ea; --blue-bg: #e6f1fd;
+  --purple: #784bd1; --purple-bg: #f0ebfb;
+  --gray-bg: #eef0f4;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+a { color: var(--primary); }
+code { background: var(--gray-bg); border-radius: 4px; padding: 1px 5px; font-size: 12.5px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 14px 28px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand-bar { display: flex; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #0073ea, #784bd1); color: #fff; font-size: 18px; }
+.brand-name { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.brand-tag { margin: 0; color: var(--muted); font-size: 12.5px; }
+.wiki-label { margin: 0; padding: 3px 10px; border-radius: 999px; background: var(--purple-bg); color: var(--purple); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.wiki { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; max-width: 1280px; margin: 0 auto; padding: 24px 28px 48px; align-items: start; }
+
+nav { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); max-height: calc(100vh - 116px); overflow-y: auto; }
+nav details { border-bottom: 1px solid var(--border); padding: 6px 0; }
+nav details:last-child { border-bottom: 0; }
+nav summary { cursor: pointer; list-style: none; padding: 4px 6px; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::before { content: '▾'; color: var(--muted); margin-right: 6px; font-size: 11px; }
+nav details:not([open]) summary::before { content: '▸'; }
+nav h4 { display: inline; margin: 0; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); }
+nav ul { list-style: none; margin: 4px 0 4px 6px; padding: 0; }
+nav li a { display: block; padding: 5px 10px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: 13.5px; border-left: 3px solid transparent; }
+nav li a:hover { background: var(--gray-bg); color: var(--text); }
+nav li a.is-active { background: var(--blue-bg); color: var(--primary); font-weight: 600; border-left-color: var(--primary); }
+
+main { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; box-shadow: var(--shadow); min-width: 0; }
+main > h1 { font-size: 24px; letter-spacing: -0.01em; }
+main > h1.group-title { margin-top: 36px; padding-top: 24px; border-top: 2px solid var(--border); }
+.page-subtitle { margin: 4px 0 8px; color: var(--muted); font-size: 15px; }
+
+section { scroll-margin-top: 92px; padding: 18px 0 8px; border-top: 1px solid var(--border); margin-top: 14px; }
+section h2 { font-size: 18px; margin-bottom: 8px; }
+section h3 { font-size: 14.5px; margin: 16px 0 6px; }
+section p { margin: 8px 0; }
+section ul, section ol { margin: 6px 0 10px; padding-left: 24px; }
+section li { margin: 3px 0; }
+section li > ul { margin-top: 4px; }
+
+.callout { background: var(--amber-bg); border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 8px; }
+
+.table-wrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: #f7f9fd; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+
+.issue { background: #fafbfd; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 10px 16px; margin: 12px 0; }
+.issue h3 { margin-top: 2px; }
+.issue p { margin: 4px 0; }
+
+
+@media (max-width: 860px) {
+  .wiki { grid-template-columns: 1fr; padding: 16px; }
+  nav { position: static; max-height: none; }
+  main { padding: 20px; }
+}
+
+@media print {
+  .topbar, nav { display: none; }
+  .wiki { display: block; padding: 0; }
+  main { border: 0; box-shadow: none; }
+}
